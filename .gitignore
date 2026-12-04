@@ -1,0 +1,9 @@
+# Archivos de respaldo y bases de datos
+*.bak
+*.mdf
+*.ldf
+*.csv
+
+# Secretos y variables de entorno
+*.env
+secretos*
