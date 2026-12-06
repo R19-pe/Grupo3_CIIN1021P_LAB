@@ -1,0 +1,2853 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/6/2026 8:31:05 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-SFKU4AE"
+  DTS:CreatorName="DESKTOP-SFKU4AE\GORO"
+  DTS:DTSID="{91E3D47F-E079-4F6E-849F-B8095E3F0492}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="10250"
+  DTS:ObjectName="E03_ExtraerTransformar"
+  DTS:PackageType="5"
+  DTS:VersionBuild="19"
+  DTS:VersionGUID="{1409E56E-CBB8-40C9-A7D3-DB3EB7C4860E}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-SFKU4AE\SQLEXPRESS.BDDataSaludTema05]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{26613A18-AAE4-404E-8A5C-C2ABE44CFC23}"
+      DTS:ObjectName="DESKTOP-SFKU4AE\SQLEXPRESS.BDDataSaludTema05">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-SFKU4AE\SQLEXPRESS;Initial Catalog=BDDataSaludTema05;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-E03_ExtraerTransformar-{26613A18-AAE4-404E-8A5C-C2ABE44CFC23}DESKTOP-SFKU4AE\SQLEXPRESS.BDDataSaludTema05;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT_E03_ExtraerAStaging"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{EBFA3C96-1819-48D6-BAC9-4184A3930F04}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_E03_ExtraerAStaging"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[stg].[Atencion]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-SFKU4AE\SQLEXPRESS.BDDataSaludTema05]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-SFKU4AE\SQLEXPRESS.BDDataSaludTema05]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Origen]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="Origen"
+                      externalMetadataColumnId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Origen]"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[Origen]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CodigoAtencion]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="CodigoAtencion"
+                      externalMetadataColumnId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CodigoAtencion]"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[CodigoAtencion]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[FechaAtencion]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaAtencion"
+                      externalMetadataColumnId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaAtencion]"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[FechaAtencion]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CodigoEstablecimiento]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="CodigoEstablecimiento"
+                      externalMetadataColumnId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CodigoEstablecimiento]"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[CodigoEstablecimiento]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[TipoAtencion]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="TipoAtencion"
+                      externalMetadataColumnId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TipoAtencion]"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[TipoAtencion]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DuracionMinutos]"
+                      cachedDataType="i4"
+                      cachedName="DuracionMinutos"
+                      externalMetadataColumnId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DuracionMinutos]"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[DuracionMinutos]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[EstadoRegistro]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="15"
+                      cachedName="EstadoRegistro"
+                      externalMetadataColumnId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[EstadoRegistro]"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[EstadoRegistro]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CodigoPaciente]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="CodigoPaciente"
+                      externalMetadataColumnId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CodigoPaciente]"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[CodigoPaciente]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Origen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Origen" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CodigoAtencion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="CodigoAtencion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaAtencion]"
+                      dataType="dbDate"
+                      name="FechaAtencion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CodigoEstablecimiento]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="CodigoEstablecimiento" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TipoAtencion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="TipoAtencion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DuracionMinutos]"
+                      dataType="i4"
+                      name="DuracionMinutos" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[EstadoRegistro]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="EstadoRegistro" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CodigoPaciente]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="CodigoPaciente" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE SRC_HISDB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    CAST('HIS' AS VARCHAR(10)) AS Origen,
+    CodigoAtencion,
+    FechaAtencion,
+    CodigoEstablecimiento,
+    TipoAtencion,
+    DuracionMinutos,
+    EstadoRegistro,
+    CodigoPaciente
+FROM src.AtencionHIS;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-SFKU4AE\SQLEXPRESS.BDDataSaludTema05]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-SFKU4AE\SQLEXPRESS.BDDataSaludTema05]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].Columns[Origen]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].ExternalColumns[Origen]"
+                      length="10"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].Columns[Origen]"
+                      name="Origen"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].Columns[CodigoAtencion]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoAtencion]"
+                      length="10"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].Columns[CodigoAtencion]"
+                      name="CodigoAtencion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].Columns[FechaAtencion]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].ExternalColumns[FechaAtencion]"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].Columns[FechaAtencion]"
+                      name="FechaAtencion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].Columns[CodigoEstablecimiento]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoEstablecimiento]"
+                      length="10"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].Columns[CodigoEstablecimiento]"
+                      name="CodigoEstablecimiento"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].Columns[TipoAtencion]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].ExternalColumns[TipoAtencion]"
+                      length="20"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].Columns[TipoAtencion]"
+                      name="TipoAtencion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].Columns[DuracionMinutos]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].ExternalColumns[DuracionMinutos]"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].Columns[DuracionMinutos]"
+                      name="DuracionMinutos"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].Columns[EstadoRegistro]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].ExternalColumns[EstadoRegistro]"
+                      length="15"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].Columns[EstadoRegistro]"
+                      name="EstadoRegistro"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].Columns[CodigoPaciente]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoPaciente]"
+                      length="10"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].Columns[CodigoPaciente]"
+                      name="CodigoPaciente"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].ExternalColumns[Origen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Origen" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoAtencion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="CodigoAtencion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].ExternalColumns[FechaAtencion]"
+                      dataType="dbDate"
+                      name="FechaAtencion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoEstablecimiento]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="CodigoEstablecimiento" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].ExternalColumns[TipoAtencion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="TipoAtencion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].ExternalColumns[DuracionMinutos]"
+                      dataType="i4"
+                      name="DuracionMinutos" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].ExternalColumns[EstadoRegistro]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="EstadoRegistro" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoPaciente]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="CodigoPaciente" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Error Output].Columns[Origen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Error Output].Columns[Origen]"
+                      name="Origen" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Error Output].Columns[CodigoAtencion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Error Output].Columns[CodigoAtencion]"
+                      name="CodigoAtencion" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Error Output].Columns[FechaAtencion]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Error Output].Columns[FechaAtencion]"
+                      name="FechaAtencion" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Error Output].Columns[CodigoEstablecimiento]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Error Output].Columns[CodigoEstablecimiento]"
+                      name="CodigoEstablecimiento" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Error Output].Columns[TipoAtencion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Error Output].Columns[TipoAtencion]"
+                      name="TipoAtencion" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Error Output].Columns[DuracionMinutos]"
+                      dataType="i4"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Error Output].Columns[DuracionMinutos]"
+                      name="DuracionMinutos" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Error Output].Columns[EstadoRegistro]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Error Output].Columns[EstadoRegistro]"
+                      name="EstadoRegistro" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Error Output].Columns[CodigoPaciente]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Error Output].Columns[CodigoPaciente]"
+                      name="CodigoPaciente" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="SRC_Campania"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    CAST('CAMPANIA' AS VARCHAR(10)) AS Origen,
+    CodigoAtencion,
+    FechaAtencion,
+    CodigoEstablecimiento,
+    TipoAtencion,
+    DuracionMinutos,
+    EstadoRegistro,
+    CodigoPaciente
+FROM src.AtencionCampania;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-SFKU4AE\SQLEXPRESS.BDDataSaludTema05]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-SFKU4AE\SQLEXPRESS.BDDataSaludTema05]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].Columns[Origen]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].ExternalColumns[Origen]"
+                      length="10"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].Columns[Origen]"
+                      name="Origen"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].Columns[CodigoAtencion]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].ExternalColumns[CodigoAtencion]"
+                      length="10"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].Columns[CodigoAtencion]"
+                      name="CodigoAtencion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].Columns[FechaAtencion]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].ExternalColumns[FechaAtencion]"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].Columns[FechaAtencion]"
+                      name="FechaAtencion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].Columns[CodigoEstablecimiento]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].ExternalColumns[CodigoEstablecimiento]"
+                      length="10"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].Columns[CodigoEstablecimiento]"
+                      name="CodigoEstablecimiento"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].Columns[TipoAtencion]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].ExternalColumns[TipoAtencion]"
+                      length="20"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].Columns[TipoAtencion]"
+                      name="TipoAtencion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].Columns[DuracionMinutos]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].ExternalColumns[DuracionMinutos]"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].Columns[DuracionMinutos]"
+                      name="DuracionMinutos"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].Columns[EstadoRegistro]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].ExternalColumns[EstadoRegistro]"
+                      length="15"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].Columns[EstadoRegistro]"
+                      name="EstadoRegistro"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].Columns[CodigoPaciente]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].ExternalColumns[CodigoPaciente]"
+                      length="10"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].Columns[CodigoPaciente]"
+                      name="CodigoPaciente"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].ExternalColumns[Origen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Origen" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].ExternalColumns[CodigoAtencion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="CodigoAtencion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].ExternalColumns[FechaAtencion]"
+                      dataType="dbDate"
+                      name="FechaAtencion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].ExternalColumns[CodigoEstablecimiento]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="CodigoEstablecimiento" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].ExternalColumns[TipoAtencion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="TipoAtencion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].ExternalColumns[DuracionMinutos]"
+                      dataType="i4"
+                      name="DuracionMinutos" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].ExternalColumns[EstadoRegistro]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="EstadoRegistro" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].ExternalColumns[CodigoPaciente]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="CodigoPaciente" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Error Output].Columns[Origen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Error Output].Columns[Origen]"
+                      name="Origen" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Error Output].Columns[CodigoAtencion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Error Output].Columns[CodigoAtencion]"
+                      name="CodigoAtencion" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Error Output].Columns[FechaAtencion]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Error Output].Columns[FechaAtencion]"
+                      name="FechaAtencion" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Error Output].Columns[CodigoEstablecimiento]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Error Output].Columns[CodigoEstablecimiento]"
+                      name="CodigoEstablecimiento" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Error Output].Columns[TipoAtencion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Error Output].Columns[TipoAtencion]"
+                      name="TipoAtencion" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Error Output].Columns[DuracionMinutos]"
+                      dataType="i4"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Error Output].Columns[DuracionMinutos]"
+                      name="DuracionMinutos" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Error Output].Columns[EstadoRegistro]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Error Output].Columns[EstadoRegistro]"
+                      name="EstadoRegistro" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Error Output].Columns[CodigoPaciente]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Error Output].Columns[CodigoPaciente]"
+                      name="CodigoPaciente" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas"
+              componentClassID="Microsoft.UnionAll"
+              contactInfo="Union All;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Combines rows from multiple data flows without sorting. For example, add rows back to a data flow after correction of errors. If sorting is important, we recommend using the Merge transformation."
+              name="UNION_Entradas"
+              version="1">
+              <inputs>
+                <input
+                  refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Inputs[Union All Input 2]"
+                  hasSideEffects="true"
+                  name="Union All Input 2">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Inputs[Union All Input 2].Columns[Origen]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="Origen"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].Columns[Origen]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[Origen]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Inputs[Union All Input 2].Columns[CodigoAtencion]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="CodigoAtencion"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].Columns[CodigoAtencion]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[CodigoAtencion]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Inputs[Union All Input 2].Columns[FechaAtencion]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaAtencion"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].Columns[FechaAtencion]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[FechaAtencion]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Inputs[Union All Input 2].Columns[CodigoEstablecimiento]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="CodigoEstablecimiento"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].Columns[CodigoEstablecimiento]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[CodigoEstablecimiento]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Inputs[Union All Input 2].Columns[TipoAtencion]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="TipoAtencion"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].Columns[TipoAtencion]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[TipoAtencion]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Inputs[Union All Input 2].Columns[DuracionMinutos]"
+                      cachedDataType="i4"
+                      cachedName="DuracionMinutos"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].Columns[DuracionMinutos]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[DuracionMinutos]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Inputs[Union All Input 2].Columns[EstadoRegistro]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="15"
+                      cachedName="EstadoRegistro"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].Columns[EstadoRegistro]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[EstadoRegistro]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Inputs[Union All Input 2].Columns[CodigoPaciente]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="CodigoPaciente"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output].Columns[CodigoPaciente]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[CodigoPaciente]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Inputs[Union All Input 3]"
+                  dangling="true"
+                  hasSideEffects="true"
+                  name="Union All Input 3">
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Inputs[Union All Input 1]"
+                  name="Union All Input 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Inputs[Union All Input 1].Columns[Origen]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="Origen"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].Columns[Origen]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[Origen]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Inputs[Union All Input 1].Columns[CodigoAtencion]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="CodigoAtencion"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].Columns[CodigoAtencion]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[CodigoAtencion]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Inputs[Union All Input 1].Columns[FechaAtencion]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaAtencion"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].Columns[FechaAtencion]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[FechaAtencion]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Inputs[Union All Input 1].Columns[CodigoEstablecimiento]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="CodigoEstablecimiento"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].Columns[CodigoEstablecimiento]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[CodigoEstablecimiento]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Inputs[Union All Input 1].Columns[TipoAtencion]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="TipoAtencion"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].Columns[TipoAtencion]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[TipoAtencion]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Inputs[Union All Input 1].Columns[DuracionMinutos]"
+                      cachedDataType="i4"
+                      cachedName="DuracionMinutos"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].Columns[DuracionMinutos]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[DuracionMinutos]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Inputs[Union All Input 1].Columns[EstadoRegistro]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="15"
+                      cachedName="EstadoRegistro"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].Columns[EstadoRegistro]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[EstadoRegistro]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Inputs[Union All Input 1].Columns[CodigoPaciente]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="CodigoPaciente"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output].Columns[CodigoPaciente]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[CodigoPaciente]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1]"
+                  name="Union All Output 1">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[Origen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[Origen]"
+                      name="Origen" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[CodigoAtencion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[CodigoAtencion]"
+                      name="CodigoAtencion" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[FechaAtencion]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[FechaAtencion]"
+                      name="FechaAtencion" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[CodigoEstablecimiento]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[CodigoEstablecimiento]"
+                      name="CodigoEstablecimiento" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[TipoAtencion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[TipoAtencion]"
+                      name="TipoAtencion" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[DuracionMinutos]"
+                      dataType="i4"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[DuracionMinutos]"
+                      name="DuracionMinutos" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[EstadoRegistro]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[EstadoRegistro]"
+                      name="EstadoRegistro" />
+                    <outputColumn
+                      refId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[CodigoPaciente]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1].Columns[CodigoPaciente]"
+                      name="CodigoPaciente" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_E03_ExtraerAStaging.Paths[OLE DB Source Output]"
+              endId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Inputs[Union All Input 2]"
+              name="OLE DB Source Output"
+              startId="Package\DFT_E03_ExtraerAStaging\SRC_Campania.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\DFT_E03_ExtraerAStaging.Paths[OLE DB Source Output1]"
+              endId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Inputs[Union All Input 1]"
+              name="OLE DB Source Output"
+              startId="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\DFT_E03_ExtraerAStaging.Paths[Union All Output 1]"
+              endId="Package\DFT_E03_ExtraerAStaging\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Union All Output 1"
+              startId="Package\DFT_E03_ExtraerAStaging\UNION_Entradas.Outputs[Union All Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT_E03_TransformarClasificar"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{7F753C35-252C-4699-83A4-217536D3BB7F}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_E03_TransformarClasificar"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_E03_TransformarClasificar\DER_Homologar"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="DER_Homologar"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT_E03_TransformarClasificar\DER_Homologar.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DER_Homologar.Inputs[Derived Column Input].Columns[TipoLimpio]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="TipoLimpio"
+                      lineageId="Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Outputs[Derived Column Output].Columns[TipoLimpio]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DER_Homologar.Inputs[Derived Column Input].Columns[EstadoLimpio]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="EstadoLimpio"
+                      lineageId="Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Outputs[Derived Column Output].Columns[EstadoLimpio]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_E03_TransformarClasificar\DER_Homologar.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT_E03_TransformarClasificar\DER_Homologar.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DER_Homologar.Outputs[Derived Column Output].Columns[TipoNormalizado]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="20"
+                      lineageId="Package\DFT_E03_TransformarClasificar\DER_Homologar.Outputs[Derived Column Output].Columns[TipoNormalizado]"
+                      name="TipoNormalizado"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">#{Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Outputs[Derived Column Output].Columns[TipoLimpio]} == "VACUNA" ? "VACUNACION" : #{Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Outputs[Derived Column Output].Columns[TipoLimpio]} == "CTRL" ? "CONTROL" : #{Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Outputs[Derived Column Output].Columns[TipoLimpio]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">TipoLimpio == "VACUNA" ? "VACUNACION" : TipoLimpio == "CTRL" ? "CONTROL" : TipoLimpio</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DER_Homologar.Outputs[Derived Column Output].Columns[EstadoNormalizado]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="15"
+                      lineageId="Package\DFT_E03_TransformarClasificar\DER_Homologar.Outputs[Derived Column Output].Columns[EstadoNormalizado]"
+                      name="EstadoNormalizado"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">#{Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Outputs[Derived Column Output].Columns[EstadoLimpio]} == "V" ? "VALIDO" : #{Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Outputs[Derived Column Output].Columns[EstadoLimpio]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">EstadoLimpio == "V" ? "VALIDO" : EstadoLimpio</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_E03_TransformarClasificar\DER_Homologar.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT_E03_TransformarClasificar\DER_Homologar.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DER_Homologar.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_E03_TransformarClasificar\DER_Homologar.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DER_Homologar.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_E03_TransformarClasificar\DER_Homologar.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="DER_LimpiarTextos"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Inputs[Derived Column Input].Columns[CodigoEstablecimiento]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="CodigoEstablecimiento"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[CodigoEstablecimiento]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Inputs[Derived Column Input].Columns[TipoAtencion]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="TipoAtencion"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[TipoAtencion]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Inputs[Derived Column Input].Columns[EstadoRegistro]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="15"
+                      cachedName="EstadoRegistro"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[EstadoRegistro]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Outputs[Derived Column Output].Columns[EstLimpio]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="10"
+                      lineageId="Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Outputs[Derived Column Output].Columns[EstLimpio]"
+                      name="EstLimpio"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[ISNULL](#{Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[CodigoEstablecimiento]}) ? "" : [UPPER]([TRIM](#{Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[CodigoEstablecimiento]}))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">ISNULL(CodigoEstablecimiento) ? "" : UPPER(TRIM(CodigoEstablecimiento))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Outputs[Derived Column Output].Columns[TipoLimpio]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="20"
+                      lineageId="Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Outputs[Derived Column Output].Columns[TipoLimpio]"
+                      name="TipoLimpio"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[ISNULL](#{Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[TipoAtencion]}) ? "" : [UPPER]([TRIM](#{Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[TipoAtencion]}))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">ISNULL(TipoAtencion) ? "" : UPPER(TRIM(TipoAtencion))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Outputs[Derived Column Output].Columns[EstadoLimpio]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="15"
+                      lineageId="Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Outputs[Derived Column Output].Columns[EstadoLimpio]"
+                      name="EstadoLimpio"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[ISNULL](#{Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[EstadoRegistro]}) ? "" : [UPPER]([TRIM](#{Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[EstadoRegistro]}))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">ISNULL(EstadoRegistro) ? "" : UPPER(TRIM(EstadoRegistro))</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_E03_TransformarClasificar\DER_Validar"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="DER_Validar"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT_E03_TransformarClasificar\DER_Validar.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DER_Validar.Inputs[Derived Column Input].Columns[FechaAtencion]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaAtencion"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[FechaAtencion]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DER_Validar.Inputs[Derived Column Input].Columns[DuracionMinutos]"
+                      cachedDataType="i4"
+                      cachedName="DuracionMinutos"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[DuracionMinutos]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DER_Validar.Inputs[Derived Column Input].Columns[EstLimpio]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="EstLimpio"
+                      lineageId="Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Outputs[Derived Column Output].Columns[EstLimpio]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DER_Validar.Inputs[Derived Column Input].Columns[TipoNormalizado]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="TipoNormalizado"
+                      lineageId="Package\DFT_E03_TransformarClasificar\DER_Homologar.Outputs[Derived Column Output].Columns[TipoNormalizado]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DER_Validar.Inputs[Derived Column Input].Columns[EstadoNormalizado]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="EstadoNormalizado"
+                      lineageId="Package\DFT_E03_TransformarClasificar\DER_Homologar.Outputs[Derived Column Output].Columns[EstadoNormalizado]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_E03_TransformarClasificar\DER_Validar.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT_E03_TransformarClasificar\DER_Validar.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DER_Validar.Outputs[Derived Column Output].Columns[MotivoRechazo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="23"
+                      lineageId="Package\DFT_E03_TransformarClasificar\DER_Validar.Outputs[Derived Column Output].Columns[MotivoRechazo]"
+                      name="MotivoRechazo"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[ISNULL](#{Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[FechaAtencion]}) ? "FECHA_AUSENTE" : #{Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Outputs[Derived Column Output].Columns[EstLimpio]} == "" ? "ESTABLECIMIENTO_AUSENTE" : #{Package\DFT_E03_TransformarClasificar\DER_Homologar.Outputs[Derived Column Output].Columns[TipoNormalizado]} == "" ? "TIPO_AUSENTE" : [ISNULL](#{Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[DuracionMinutos]}) ? "DURACION_AUSENTE" : #{Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[DuracionMinutos]} &lt;= 0 ? "DURACION_NO_POSITIVA" : #{Package\DFT_E03_TransformarClasificar\DER_Homologar.Outputs[Derived Column Output].Columns[EstadoNormalizado]} != "VALIDO" ? "ESTADO_NO_VALIDO" : ""</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">ISNULL(FechaAtencion) ? "FECHA_AUSENTE" : EstLimpio == "" ? "ESTABLECIMIENTO_AUSENTE" : TipoNormalizado == "" ? "TIPO_AUSENTE" : ISNULL(DuracionMinutos) ? "DURACION_AUSENTE" : DuracionMinutos &lt;= 0 ? "DURACION_NO_POSITIVA" : EstadoNormalizado != "VALIDO" ? "ESTADO_NO_VALIDO" : ""</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_E03_TransformarClasificar\DER_Validar.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT_E03_TransformarClasificar\DER_Validar.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DER_Validar.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_E03_TransformarClasificar\DER_Validar.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DER_Validar.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_E03_TransformarClasificar\DER_Validar.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="DTS_Rechazada"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[stg].[AtencionRechazada]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-SFKU4AE\SQLEXPRESS.BDDataSaludTema05]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-SFKU4AE\SQLEXPRESS.BDDataSaludTema05]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input].Columns[Origen]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="Origen"
+                      externalMetadataColumnId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input].ExternalColumns[Origen]"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[Origen]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input].Columns[CodigoAtencion]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="CodigoAtencion"
+                      externalMetadataColumnId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input].ExternalColumns[CodigoAtencion]"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[CodigoAtencion]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input].Columns[FechaAtencion]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaAtencion"
+                      externalMetadataColumnId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input].ExternalColumns[FechaAtencion]"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[FechaAtencion]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input].Columns[CodigoEstablecimiento]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="CodigoEstablecimiento"
+                      externalMetadataColumnId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input].ExternalColumns[CodigoEstablecimiento]"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[CodigoEstablecimiento]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input].Columns[TipoAtencion]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="TipoAtencion"
+                      externalMetadataColumnId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input].ExternalColumns[TipoAtencion]"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[TipoAtencion]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input].Columns[DuracionMinutos]"
+                      cachedDataType="i4"
+                      cachedName="DuracionMinutos"
+                      externalMetadataColumnId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input].ExternalColumns[DuracionMinutos]"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[DuracionMinutos]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input].Columns[EstadoRegistro]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="15"
+                      cachedName="EstadoRegistro"
+                      externalMetadataColumnId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input].ExternalColumns[EstadoRegistro]"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[EstadoRegistro]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input].Columns[CodigoPaciente]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="CodigoPaciente"
+                      externalMetadataColumnId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input].ExternalColumns[CodigoPaciente]"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[CodigoPaciente]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input].Columns[MotivoRechazo]"
+                      cachedDataType="wstr"
+                      cachedLength="23"
+                      cachedName="MotivoRechazo"
+                      externalMetadataColumnId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input].ExternalColumns[MotivoRechazo]"
+                      lineageId="Package\DFT_E03_TransformarClasificar\DER_Validar.Outputs[Derived Column Output].Columns[MotivoRechazo]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input].ExternalColumns[Origen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Origen" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input].ExternalColumns[CodigoAtencion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="CodigoAtencion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input].ExternalColumns[FechaAtencion]"
+                      dataType="dbDate"
+                      name="FechaAtencion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input].ExternalColumns[CodigoEstablecimiento]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="CodigoEstablecimiento" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input].ExternalColumns[TipoAtencion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="TipoAtencion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input].ExternalColumns[DuracionMinutos]"
+                      dataType="i4"
+                      name="DuracionMinutos" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input].ExternalColumns[EstadoRegistro]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="EstadoRegistro" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input].ExternalColumns[CodigoPaciente]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="CodigoPaciente" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input].ExternalColumns[MotivoRechazo]"
+                      dataType="wstr"
+                      length="30"
+                      name="MotivoRechazo" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_E03_TransformarClasificar\DTS_Validas"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="DTS_Validas"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[stg].[AtencionValida]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-SFKU4AE\SQLEXPRESS.BDDataSaludTema05]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-SFKU4AE\SQLEXPRESS.BDDataSaludTema05]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Inputs[OLE DB Destination Input].Columns[Origen]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="Origen"
+                      externalMetadataColumnId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Inputs[OLE DB Destination Input].ExternalColumns[Origen]"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[Origen]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Inputs[OLE DB Destination Input].Columns[CodigoAtencion]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="CodigoAtencion"
+                      externalMetadataColumnId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Inputs[OLE DB Destination Input].ExternalColumns[CodigoAtencion]"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[CodigoAtencion]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Inputs[OLE DB Destination Input].Columns[FechaAtencion]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaAtencion"
+                      externalMetadataColumnId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Inputs[OLE DB Destination Input].ExternalColumns[FechaAtencion]"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[FechaAtencion]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Inputs[OLE DB Destination Input].Columns[DuracionMinutos]"
+                      cachedDataType="i4"
+                      cachedName="DuracionMinutos"
+                      externalMetadataColumnId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Inputs[OLE DB Destination Input].ExternalColumns[DuracionMinutos]"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[DuracionMinutos]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Inputs[OLE DB Destination Input].Columns[CodigoPaciente]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="CodigoPaciente"
+                      externalMetadataColumnId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Inputs[OLE DB Destination Input].ExternalColumns[CodigoPaciente]"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[CodigoPaciente]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Inputs[OLE DB Destination Input].Columns[EstLimpio]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="EstLimpio"
+                      externalMetadataColumnId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Inputs[OLE DB Destination Input].ExternalColumns[CodigoEstablecimiento]"
+                      lineageId="Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Outputs[Derived Column Output].Columns[EstLimpio]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Inputs[OLE DB Destination Input].Columns[TipoNormalizado]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="TipoNormalizado"
+                      externalMetadataColumnId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Inputs[OLE DB Destination Input].ExternalColumns[TipoAtencion]"
+                      lineageId="Package\DFT_E03_TransformarClasificar\DER_Homologar.Outputs[Derived Column Output].Columns[TipoNormalizado]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Inputs[OLE DB Destination Input].Columns[EstadoNormalizado]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="EstadoNormalizado"
+                      externalMetadataColumnId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Inputs[OLE DB Destination Input].ExternalColumns[EstadoRegistro]"
+                      lineageId="Package\DFT_E03_TransformarClasificar\DER_Homologar.Outputs[Derived Column Output].Columns[EstadoNormalizado]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Inputs[OLE DB Destination Input].ExternalColumns[Origen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Origen" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Inputs[OLE DB Destination Input].ExternalColumns[CodigoAtencion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="CodigoAtencion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Inputs[OLE DB Destination Input].ExternalColumns[FechaAtencion]"
+                      dataType="dbDate"
+                      name="FechaAtencion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Inputs[OLE DB Destination Input].ExternalColumns[CodigoEstablecimiento]"
+                      dataType="wstr"
+                      length="10"
+                      name="CodigoEstablecimiento" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Inputs[OLE DB Destination Input].ExternalColumns[TipoAtencion]"
+                      dataType="wstr"
+                      length="20"
+                      name="TipoAtencion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Inputs[OLE DB Destination Input].ExternalColumns[DuracionMinutos]"
+                      dataType="i4"
+                      name="DuracionMinutos" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Inputs[OLE DB Destination Input].ExternalColumns[EstadoRegistro]"
+                      dataType="wstr"
+                      length="15"
+                      name="EstadoRegistro" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Inputs[OLE DB Destination Input].ExternalColumns[CodigoPaciente]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="CodigoPaciente" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_E03_TransformarClasificar\SPL_Clasificar"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="SPL_Clasificar"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT_E03_TransformarClasificar\SPL_Clasificar.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SPL_Clasificar.Inputs[Conditional Split Input].Columns[FechaAtencion]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaAtencion"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[FechaAtencion]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SPL_Clasificar.Inputs[Conditional Split Input].Columns[DuracionMinutos]"
+                      cachedDataType="i4"
+                      cachedName="DuracionMinutos"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[DuracionMinutos]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SPL_Clasificar.Inputs[Conditional Split Input].Columns[EstLimpio]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="EstLimpio"
+                      lineageId="Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Outputs[Derived Column Output].Columns[EstLimpio]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SPL_Clasificar.Inputs[Conditional Split Input].Columns[TipoNormalizado]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="TipoNormalizado"
+                      lineageId="Package\DFT_E03_TransformarClasificar\DER_Homologar.Outputs[Derived Column Output].Columns[TipoNormalizado]" />
+                    <inputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SPL_Clasificar.Inputs[Conditional Split Input].Columns[EstadoNormalizado]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="EstadoNormalizado"
+                      lineageId="Package\DFT_E03_TransformarClasificar\DER_Homologar.Outputs[Derived Column Output].Columns[EstadoNormalizado]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_E03_TransformarClasificar\SPL_Clasificar.Outputs[Validas]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Validas"
+                  synchronousInputId="Package\DFT_E03_TransformarClasificar\SPL_Clasificar.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">![ISNULL](#{Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[FechaAtencion]}) &amp;&amp; ![ISNULL](#{Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Outputs[Derived Column Output].Columns[EstLimpio]}) &amp;&amp; [TRIM](#{Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Outputs[Derived Column Output].Columns[EstLimpio]}) != "" &amp;&amp; ![ISNULL](#{Package\DFT_E03_TransformarClasificar\DER_Homologar.Outputs[Derived Column Output].Columns[TipoNormalizado]}) &amp;&amp; [TRIM](#{Package\DFT_E03_TransformarClasificar\DER_Homologar.Outputs[Derived Column Output].Columns[TipoNormalizado]}) != "" &amp;&amp; ![ISNULL](#{Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[DuracionMinutos]}) &amp;&amp; #{Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[DuracionMinutos]} &gt; 0 &amp;&amp; #{Package\DFT_E03_TransformarClasificar\DER_Homologar.Outputs[Derived Column Output].Columns[EstadoNormalizado]} == "VALIDO"</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">!ISNULL(FechaAtencion) &amp;&amp; !ISNULL(EstLimpio) &amp;&amp; TRIM(EstLimpio) != "" &amp;&amp; !ISNULL(TipoNormalizado) &amp;&amp; TRIM(TipoNormalizado) != "" &amp;&amp; !ISNULL(DuracionMinutos) &amp;&amp; DuracionMinutos &gt; 0 &amp;&amp; EstadoNormalizado == "VALIDO"</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_E03_TransformarClasificar\SPL_Clasificar.Outputs[Rechazadas]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Rechazadas"
+                  synchronousInputId="Package\DFT_E03_TransformarClasificar\SPL_Clasificar.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_E03_TransformarClasificar\SPL_Clasificar.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\DFT_E03_TransformarClasificar\SPL_Clasificar.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SPL_Clasificar.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SPL_Clasificar.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SPL_Clasificar.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SPL_Clasificar.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_E03_TransformarClasificar\SRC_Staging"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="SRC_Staging"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    Origen,
+    CodigoAtencion,
+    FechaAtencion,
+    CodigoEstablecimiento,
+    TipoAtencion,
+    DuracionMinutos,
+    EstadoRegistro,
+    CodigoPaciente
+FROM stg.Atencion;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-SFKU4AE\SQLEXPRESS.BDDataSaludTema05]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-SFKU4AE\SQLEXPRESS.BDDataSaludTema05]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[Origen]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].ExternalColumns[Origen]"
+                      length="10"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[Origen]"
+                      name="Origen"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[CodigoAtencion]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].ExternalColumns[CodigoAtencion]"
+                      length="10"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[CodigoAtencion]"
+                      name="CodigoAtencion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[FechaAtencion]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].ExternalColumns[FechaAtencion]"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[FechaAtencion]"
+                      name="FechaAtencion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[CodigoEstablecimiento]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].ExternalColumns[CodigoEstablecimiento]"
+                      length="10"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[CodigoEstablecimiento]"
+                      name="CodigoEstablecimiento"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[TipoAtencion]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].ExternalColumns[TipoAtencion]"
+                      length="20"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[TipoAtencion]"
+                      name="TipoAtencion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[DuracionMinutos]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].ExternalColumns[DuracionMinutos]"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[DuracionMinutos]"
+                      name="DuracionMinutos"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[EstadoRegistro]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].ExternalColumns[EstadoRegistro]"
+                      length="15"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[EstadoRegistro]"
+                      name="EstadoRegistro"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[CodigoPaciente]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].ExternalColumns[CodigoPaciente]"
+                      length="10"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].Columns[CodigoPaciente]"
+                      name="CodigoPaciente"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].ExternalColumns[Origen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Origen" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].ExternalColumns[CodigoAtencion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="CodigoAtencion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].ExternalColumns[FechaAtencion]"
+                      dataType="dbDate"
+                      name="FechaAtencion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].ExternalColumns[CodigoEstablecimiento]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="CodigoEstablecimiento" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].ExternalColumns[TipoAtencion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="TipoAtencion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].ExternalColumns[DuracionMinutos]"
+                      dataType="i4"
+                      name="DuracionMinutos" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].ExternalColumns[EstadoRegistro]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="EstadoRegistro" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output].ExternalColumns[CodigoPaciente]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="CodigoPaciente" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Error Output].Columns[Origen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Error Output].Columns[Origen]"
+                      name="Origen" />
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Error Output].Columns[CodigoAtencion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Error Output].Columns[CodigoAtencion]"
+                      name="CodigoAtencion" />
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Error Output].Columns[FechaAtencion]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Error Output].Columns[FechaAtencion]"
+                      name="FechaAtencion" />
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Error Output].Columns[CodigoEstablecimiento]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Error Output].Columns[CodigoEstablecimiento]"
+                      name="CodigoEstablecimiento" />
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Error Output].Columns[TipoAtencion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Error Output].Columns[TipoAtencion]"
+                      name="TipoAtencion" />
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Error Output].Columns[DuracionMinutos]"
+                      dataType="i4"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Error Output].Columns[DuracionMinutos]"
+                      name="DuracionMinutos" />
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Error Output].Columns[EstadoRegistro]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Error Output].Columns[EstadoRegistro]"
+                      name="EstadoRegistro" />
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Error Output].Columns[CodigoPaciente]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Error Output].Columns[CodigoPaciente]"
+                      name="CodigoPaciente" />
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_E03_TransformarClasificar.Paths[Derived Column Output]"
+              endId="Package\DFT_E03_TransformarClasificar\DER_Homologar.Inputs[Derived Column Input]"
+              name="Derived Column Output"
+              startId="Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT_E03_TransformarClasificar.Paths[Derived Column Output1]"
+              endId="Package\DFT_E03_TransformarClasificar\DER_Validar.Inputs[Derived Column Input]"
+              name="Derived Column Output"
+              startId="Package\DFT_E03_TransformarClasificar\DER_Homologar.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT_E03_TransformarClasificar.Paths[Derived Column Output2]"
+              endId="Package\DFT_E03_TransformarClasificar\SPL_Clasificar.Inputs[Conditional Split Input]"
+              name="Derived Column Output"
+              startId="Package\DFT_E03_TransformarClasificar\DER_Validar.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT_E03_TransformarClasificar.Paths[OLE DB Source Output]"
+              endId="Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT_E03_TransformarClasificar\SRC_Staging.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\DFT_E03_TransformarClasificar.Paths[Rechazadas]"
+              endId="Package\DFT_E03_TransformarClasificar\DTS_Rechazada.Inputs[OLE DB Destination Input]"
+              name="Rechazadas"
+              startId="Package\DFT_E03_TransformarClasificar\SPL_Clasificar.Outputs[Rechazadas]" />
+            <path
+              refId="Package\DFT_E03_TransformarClasificar.Paths[Validas]"
+              endId="Package\DFT_E03_TransformarClasificar\DTS_Validas.Inputs[OLE DB Destination Input]"
+              name="Validas"
+              startId="Package\DFT_E03_TransformarClasificar\SPL_Clasificar.Outputs[Validas]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL_PrepararE03"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{C9E5A559-4A37-4131-A974-9ADC6924F64C}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL_PrepararE03"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{26613A18-AAE4-404E-8A5C-C2ABE44CFC23}"
+          SQLTask:SqlStatementSource="DELETE FROM stg.AtencionValida;&#xA;DELETE FROM stg.AtencionRechazada;&#xA;DELETE FROM stg.Atencion;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción]"
+      DTS:CreationName=""
+      DTS:DTSID="{D3E3A274-8860-4D71-94F0-1182A9F21CBC}"
+      DTS:From="Package\SQL_PrepararE03"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción"
+      DTS:To="Package\DFT_E03_ExtraerAStaging" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{5ECE8DC7-4CCA-484A-B56B-8E3439A3793E}"
+      DTS:From="Package\DFT_E03_ExtraerAStaging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 1"
+      DTS:To="Package\DFT_E03_TransformarClasificar" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="169,42"
+          Id="Package\SQL_PrepararE03"
+          TopLeft="124,108" />
+        <NodeLayout
+          Size="212,42"
+          Id="Package\DFT_E03_ExtraerAStaging"
+          TopLeft="107,202" />
+        <NodeLayout
+          Size="237,42"
+          Id="Package\DFT_E03_TransformarClasificar"
+          TopLeft="92,280" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción]"
+          TopLeft="210.75,150">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,52"
+              Start="0,0"
+              End="0,44.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,44.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 1]"
+          TopLeft="211.75,244">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,36"
+              Start="0,0"
+              End="0,28.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT_E03_ExtraerAStaging">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="157,42"
+          Id="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source"
+          TopLeft="136,72" />
+        <NodeLayout
+          Size="158,42"
+          Id="Package\DFT_E03_ExtraerAStaging\SRC_Campania"
+          TopLeft="133,176" />
+        <NodeLayout
+          Size="165,42"
+          Id="Package\DFT_E03_ExtraerAStaging\UNION_Entradas"
+          TopLeft="402,117" />
+        <EdgeLayout
+          Id="Package\DFT_E03_ExtraerAStaging.Paths[OLE DB Source Output]"
+          TopLeft="291,197">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="111,-53.3333333333333"
+              Start="0,0"
+              End="103.5,-53.3333333333333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="60.1559633027523,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="60.1559633027523,0"
+                    Point2="64.1559633027523,0"
+                    Point3="64.1559633027523,-4" />
+                  <mssgle:LineSegment
+                    End="64.1559633027523,-49.3333333333333" />
+                  <mssgle:CubicBezierSegment
+                    Point1="64.1559633027523,-49.3333333333333"
+                    Point2="64.1559633027523,-53.3333333333333"
+                    Point3="68.1559633027523,-53.3333333333333" />
+                  <mssgle:LineSegment
+                    End="103.5,-53.3333333333333" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_E03_ExtraerAStaging.Paths[OLE DB Source Output1]"
+          TopLeft="293,93">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="109,39.3333333333333"
+              Start="0,0"
+              End="101.5,39.3333333333333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="59,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="59,0"
+                    Point2="63,0"
+                    Point3="63,4" />
+                  <mssgle:LineSegment
+                    End="63,35.3333333333333" />
+                  <mssgle:CubicBezierSegment
+                    Point1="63,35.3333333333333"
+                    Point2="63,39.3333333333333"
+                    Point3="67,39.3333333333333" />
+                  <mssgle:LineSegment
+                    End="101.5,39.3333333333333" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="177,42"
+          Id="Package\DFT_E03_ExtraerAStaging\OLE DB Destination"
+          TopLeft="639,116" />
+        <EdgeLayout
+          Id="Package\DFT_E03_ExtraerAStaging.Paths[Union All Output 1]"
+          TopLeft="567,137.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="72,0"
+              Start="0,0"
+              End="64.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="64.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <TaskHost
+    design-time-name="Package\DFT_E03_TransformarClasificar">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="146,42"
+          Id="Package\DFT_E03_TransformarClasificar\SRC_Staging"
+          TopLeft="93,118" />
+        <NodeLayout
+          Size="177,42"
+          Id="Package\DFT_E03_TransformarClasificar\DER_LimpiarTextos"
+          TopLeft="92,216" />
+        <EdgeLayout
+          Id="Package\DFT_E03_TransformarClasificar.Paths[OLE DB Source Output]"
+          TopLeft="168.5,160">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,56"
+              Start="0,0"
+              End="0,48.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,48.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="158,42"
+          Id="Package\DFT_E03_TransformarClasificar\DER_Homologar"
+          TopLeft="305,213.333333333333" />
+        <EdgeLayout
+          Id="Package\DFT_E03_TransformarClasificar.Paths[Derived Column Output]"
+          TopLeft="269,235.666666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="36.0000000000001,0"
+              Start="0,0"
+              End="28.5000000000001,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="28.5000000000001,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="158,42"
+          Id="Package\DFT_E03_TransformarClasificar\DER_Validar"
+          TopLeft="528.333333333333,211.666666666667" />
+        <EdgeLayout
+          Id="Package\DFT_E03_TransformarClasificar.Paths[Derived Column Output1]"
+          TopLeft="463,233.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="65.3333333333333,0"
+              Start="0,0"
+              End="57.8333333333333,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="57.8333333333333,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="151,42"
+          Id="Package\DFT_E03_TransformarClasificar\SPL_Clasificar"
+          TopLeft="738.333333333334,206.666666666667" />
+        <EdgeLayout
+          Id="Package\DFT_E03_TransformarClasificar.Paths[Derived Column Output2]"
+          TopLeft="686.333333333333,230.166666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="52.0000000000002,0"
+              Start="0,0"
+              End="44.5000000000002,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="44.5000000000002,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="177,42"
+          Id="Package\DFT_E03_TransformarClasificar\DTS_Validas"
+          TopLeft="385,336.25" />
+        <NodeLayout
+          Size="186,42"
+          Id="Package\DFT_E03_TransformarClasificar\DTS_Rechazada"
+          TopLeft="863.75,311.25" />
+        <EdgeLayout
+          Id="Package\DFT_E03_TransformarClasificar.Paths[Validas]"
+          TopLeft="813.833333333334,248.666666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-340.333333333334,87.5833333333333"
+              Start="0,0"
+              End="-340.333333333334,80.0833333333333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39.7916666666667" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,39.7916666666667"
+                    Point2="0,43.7916666666667"
+                    Point3="-4,43.7916666666667" />
+                  <mssgle:LineSegment
+                    End="-336.333333333334,43.7916666666667" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-336.333333333334,43.7916666666667"
+                    Point2="-340.333333333334,43.7916666666667"
+                    Point3="-340.333333333334,47.7916666666667" />
+                  <mssgle:LineSegment
+                    End="-340.333333333334,80.0833333333333" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-186.612428385417,48.7916666666667,32.8915234375,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_E03_TransformarClasificar.Paths[Rechazadas]"
+          TopLeft="837.666666666667,248.666666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="119.083333333333,62.5833333333333"
+              Start="0,0"
+              End="119.083333333333,55.0833333333333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.4270423765836" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21.4270423765836"
+                    Point2="0,25.4270423765836"
+                    Point3="4,25.4270423765836" />
+                  <mssgle:LineSegment
+                    End="115.083333333333,25.4270423765836" />
+                  <mssgle:CubicBezierSegment
+                    Point1="115.083333333333,25.4270423765836"
+                    Point2="119.083333333333,25.4270423765836"
+                    Point3="119.083333333333,29.4270423765836" />
+                  <mssgle:LineSegment
+                    End="119.083333333333,55.0833333333333" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="33.0840885416665,30.4270423765836,52.91515625,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_E03_ExtraerAStaging\OLE SRC_HISDB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_E03_ExtraerAStaging\SRC_Campania">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_E03_ExtraerAStaging\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_E03_TransformarClasificar\SRC_Staging">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_E03_TransformarClasificar\DTS_Validas">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_E03_TransformarClasificar\DTS_Rechazada">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
